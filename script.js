@@ -375,21 +375,50 @@ function loadTasks() {
 }
 
 
-// Scatter pixel leaves that fall behind the app
-const leavesLayer = document.querySelector(".leaves");
-const leafColors = ["#e8743b", "#f4b860", "#b8431f", "#3f86d8", "#7a8a3a"];
+// Scatter pixel snowflakes that fall behind the app
+const snowLayer = document.querySelector(".snowfall");
+const flakeColors = ["#ffffff", "#eaf4ff", "#cfe8ff", "#9fd6ff"];
 
-if (leavesLayer) {
-    for (let i = 0; i < 22; i++) {
-        const leaf = document.createElement("span");
-        leaf.className = "leaf";
-        leaf.style.left = `${Math.random() * 100}%`;
-        leaf.style.setProperty("--size", `${12 + Math.floor(Math.random() * 3) * 4}px`);
-        leaf.style.setProperty("--leaf-color", leafColors[i % leafColors.length]);
-        leaf.style.setProperty("--fall", `${9 + Math.random() * 9}s`);
-        leaf.style.setProperty("--sway", `${2.5 + Math.random() * 2}s`);
-        leaf.style.setProperty("--tilt", `${Math.floor(Math.random() * 90) - 45}deg`);
-        leaf.style.setProperty("--delay", `${-Math.random() * 18}s`);
-        leavesLayer.appendChild(leaf);
+if (snowLayer) {
+    for (let i = 0; i < 30; i++) {
+        const flake = document.createElement("span");
+        const isSmall = i % 3 !== 0;
+        // Sizes are multiples of each flake's pixel grid so the pixels stay crisp.
+        const size = isSmall ? [6, 9][i % 2] : [14, 21][i % 2];
+
+        flake.className = isSmall ? "flake small" : "flake";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.setProperty("--size", `${size}px`);
+        flake.style.setProperty("--flake-color", flakeColors[i % flakeColors.length]);
+        flake.style.setProperty("--fall", `${10 + Math.random() * 10}s`);
+        flake.style.setProperty("--sway", `${2.5 + Math.random() * 2}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
+        snowLayer.appendChild(flake);
     }
 }
+
+// Streak shooting stars across the sky every so often (sometimes a pair).
+function launchShootingStar(offsetMs = 0) {
+    setTimeout(() => {
+        const star = document.createElement("div");
+        star.className = "shooting-star";
+        star.setAttribute("aria-hidden", "true");
+        const dx = Math.min(window.innerWidth * 0.75, 650);
+        star.style.left = `${Math.random() * 40}%`;
+        star.style.top = `${2 + Math.random() * 14}%`;
+        star.style.setProperty("--dx", `${dx}px`);
+        star.style.setProperty("--dy", `${dx / 2}px`);
+        star.addEventListener("animationend", () => star.remove());
+        document.body.appendChild(star);
+    }, offsetMs);
+}
+
+function scheduleShootingStar(delaySeconds) {
+    setTimeout(() => {
+        launchShootingStar();
+        if (Math.random() < 0.35) launchShootingStar(500);
+        scheduleShootingStar(8 + Math.random() * 12);
+    }, delaySeconds * 1000);
+}
+
+scheduleShootingStar(3);
