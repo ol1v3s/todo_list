@@ -140,7 +140,7 @@ function renderTasks() {
         });
 
         const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
+        deleteBtn.textContent = "\u2715";
         deleteBtn.className = "delete-btn";
         deleteBtn.type = "button";
         deleteBtn.setAttribute("aria-label", `Delete ${task.text}`);

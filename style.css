@@ -82,10 +82,10 @@ body::after {
   border-radius: 0;
   box-shadow:
     0 0 0 2px var(--steel),
-    10px 10px 0 var(--cobalt);
+    8px 8px 0 var(--cobalt);
 }
 
-/* App heading with a print-misregistration offset and a quick glitch */
+/* App heading */
 header {
   margin-bottom: 28px;
 }
@@ -99,25 +99,7 @@ h1 {
   letter-spacing: -0.04em;
   text-transform: lowercase;
   color: var(--frost);
-  -webkit-text-stroke: 2px var(--ink);
-  paint-order: stroke fill;
-  text-shadow:
-    -3px 0 0 var(--cyan),
-    3px 3px 0 var(--coral),
-    6px 6px 0 var(--ink);
-  animation: glitch 4s steps(1) infinite;
-}
-
-@keyframes glitch {
-  0%, 92%, 100% {
-    transform: none;
-  }
-  94% {
-    transform: translate(-3px, 1px) skewX(-6deg);
-  }
-  96% {
-    transform: translate(3px, -1px) skewX(4deg);
-  }
+  text-shadow: 4px 4px 0 var(--cobalt);
 }
 
 /* New task form */
@@ -273,8 +255,8 @@ input:focus-visible {
 .task-checkbox {
   appearance: none;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   margin: 0;
   background: rgba(3, 7, 18, 0.6);
   border: 2px solid var(--ice);
@@ -323,15 +305,15 @@ input:focus-visible {
 }
 
 .icon-btn {
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  color: var(--ice);
-  background: rgba(3, 7, 18, 0.5);
-  border: 2px solid var(--ink);
+  color: var(--frost);
+  background: var(--btn-shade);
+  border: 2px solid var(--steel);
   border-radius: 0;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 1rem;
   line-height: 1;
   text-shadow: none;
   cursor: pointer;
@@ -352,16 +334,17 @@ input:focus-visible {
 }
 
 .delete-btn {
-  padding: 6px 8px 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
   color: var(--coral);
-  background: transparent;
-  border: 2px solid transparent;
+  background: rgba(255, 107, 107, 0.1);
+  border: 2px solid var(--coral);
   border-radius: 0;
   font: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: lowercase;
-  text-shadow: 1px 1px 0 var(--ink);
+  font-size: 0.9rem;
+  line-height: 1;
+  text-shadow: none;
   cursor: pointer;
 }
 
@@ -371,9 +354,8 @@ input:focus-visible {
 }
 
 .completed .task-text {
-  color: var(--muted);
+  color: #9db3d1;
   text-decoration: line-through;
-  opacity: 0.7;
 }
 
 /* Empty state and task summary */
@@ -401,19 +383,21 @@ input:focus-visible {
   text-transform: lowercase;
 }
 
-/* Diagonal comic hatching on the footer rule */
+/* Pixel dashed rule on the footer */
 .task-footer::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(-45deg, var(--steel) 0 4px, transparent 4px 8px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--steel) 0 8px, transparent 8px 16px);
 }
 
 #clear-completed-btn {
-  color: var(--muted);
+  min-height: 38px;
+  padding: 0 0 0 8px;
+  color: var(--coral);
   background: transparent;
   border: none;
   font: inherit;
@@ -427,8 +411,9 @@ input:focus-visible {
 }
 
 #clear-completed-btn:disabled {
+  color: var(--muted);
   cursor: default;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 /* Keep labels available to screen readers but visually hidden */
